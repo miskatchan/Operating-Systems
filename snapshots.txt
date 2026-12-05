@@ -1,0 +1,54 @@
+
+Initial Process Table
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+
+Thread 0 calls fork 1
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+2     1     RUNNING     -
+
+Thread 1 calls fork 1
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+2     1     RUNNING     -
+3     1     RUNNING     -
+
+Thread 0 calls fork 1
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     WAITING     -
+2     1     RUNNING     -
+3     1     RUNNING     -
+4     1     RUNNING     -
+
+Thread 1 calls ps
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+3     1     RUNNING     -
+4     1     RUNNING     -
+
+Thread 0 calls ps
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+3     1     RUNNING     -
+4     1     RUNNING     -
+
+Thread 1 calls exit 2 10
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+3     1     RUNNING     -
+4     1     RUNNING     -
+
+Thread 0 calls wait 1 -1
+PID   PPID   STATE     EXIT_STATUS
+----------------------------------------------
+1     0     RUNNING     -
+3     1     RUNNING     -
+4     1     RUNNING     -
